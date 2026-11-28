@@ -229,6 +229,15 @@ body.subpage .subnav a:focus-visible{
 body.subpage main .wrap > section.pkgrid,
 body.subpage main .wrap > section.prose,
 body.subpage main > section.ctaband,
+/* .prose uses padding:10px 0 6px, which zeroes the 20px/28px side
+   padding from .wrap when both classes are on the same element
+   (About story, guides, legal pages). Restore wrap gutters so text
+   does not touch the screen edge. Tint still goes full-bleed. */
+body.subpage .wrap.prose,
+body.subpage .wrap.legalbody{
+  padding-left:20px;
+  padding-right:20px;
+}
 body.subpage main > .wrap.prose{
   background:var(--tint);
   box-shadow:0 0 0 100vmax var(--tint);
@@ -236,6 +245,16 @@ body.subpage main > .wrap.prose{
   position:relative;
   padding-top:32px;
   padding-bottom:32px;
+  padding-left:20px;
+  padding-right:20px;
+}
+@media(min-width:640px){
+  body.subpage .wrap.prose,
+  body.subpage .wrap.legalbody,
+  body.subpage main > .wrap.prose{
+    padding-left:28px;
+    padding-right:28px;
+  }
 }
 body.subpage main > section.ctaband{
   border-top-color:var(--tint-edge,#D5DFDF);
