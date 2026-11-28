@@ -5,12 +5,22 @@ var gate=document.getElementById("gate"),flow=document.getElementById("flow"),re
 var gateform=document.getElementById("gateform"),form=document.getElementById("qform");
 var steps=[].slice.call(form.querySelectorAll(".qstep")),i=0;
 var prog=document.getElementById("qprog"),back=document.getElementById("qback"),next=document.getElementById("qnext");
-var dry=document.getElementById("drynote"); 
+var dry=document.getElementById("drynote"),gatePassed=false; 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}
 function vals(n){return [].slice.call(form.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.value})}
 function labels(n){return [].slice.call(form.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.nextElementSibling.textContent})}
 function setErr(el,input,msg){el.textContent=msg;[].concat(input).forEach(function(x){if(x){if(msg)x.setAttribute("aria-invalid","true");else x.removeAttribute("aria-invalid")}})}
+function readGate(){var n=document.getElementById("qname"),m=document.getElementById("qemail"),c=document.getElementById("qconsent");
+ var name=n&&n.value?n.value.trim():"",email=m&&m.value?m.value.trim():"",consent=!!(c&&c.checked);
+ var emailOk=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+ return {n:n,m:m,c:c,name:name,email:email,consent:consent,emailOk:emailOk,ok:!!(name&&emailOk&&consent)}}
+function bounceToGate(msg){var g=readGate(),err=document.getElementById("gateerr");
+ res.hidden=true;flow.hidden=true;gate.hidden=false;next.disabled=false;if(next)next.textContent="See my quote";
+ if(!g.name){setErr(err,[g.n],msg||"Please enter your name.");if(g.n)g.n.focus()}
+ else if(!g.emailOk){setErr(err,[g.n,g.m],msg||"Please enter a valid email address.");if(g.n)g.n.removeAttribute("aria-invalid");if(g.m)g.m.focus()}
+ else if(!g.consent){setErr(err,[g.m,g.c],msg||"Please tick the box so we can email you the quote.");if(g.m)g.m.removeAttribute("aria-invalid");if(g.c)g.c.focus()}
+ else{setErr(err,[g.n,g.m,g.c],msg||"");var h=document.getElementById("gh");if(h){h.setAttribute("tabindex","-1");h.focus()}}}
 function show(){steps.forEach(function(s,k){s.hidden=k!==i});prog.textContent="Question "+(i+1)+" of "+steps.length;back.hidden=i===0;
  next.textContent=i===steps.length-1?"See my quote":"Next";var lg=steps[i].querySelector("legend");lg.setAttribute("tabindex","-1");lg.focus({preventScroll:false});document.getElementById("qerr").textContent=""}
 /* Quote logic uses ONLY existing draft prices from the site. Plus/Office/Partner have no public price. */
@@ -53,6 +63,7 @@ function send(p){
  return fetch(CFG.endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(p)})
   .then(function(x){return x.ok?"sent":"fail"}).catch(function(){return "fail"})}
 function render(r,state,name,email){
+ if(!gatePassed||!readGate().ok){bounceToGate();return}
  var booking=CFG.bookingUrl||"../contact/";
  var h='<div class="qbox" style="max-width:none"><p class="kicker">Your quote</p><h2 id="qrh" tabindex="-1">Here’s your tailored quote</h2>';
  if(state==="sent")h+=CFG.autoEmail?'<p class="sent">We’ve emailed this quote to '+esc(email)+'. If it doesn’t show up in a few minutes, check your spam folder.</p>':'<p class="sent">We got your request. We’ll email your quote to '+esc(email)+' within one business day. Your quote is also below.</p>';
@@ -75,20 +86,20 @@ function render(r,state,name,email){
  if(!CFG.bookingUrl)h+='<p class="small">Booking calendar coming soon. For now, “Book a call” opens the contact page.</p>';
  h+='</div>';
  res.innerHTML=h;res.hidden=false;flow.hidden=true;gate.hidden=true;document.getElementById("qrh").focus();
- document.getElementById("qagain").onclick=function(){form.reset();gateform.reset();i=0;res.hidden=true;flow.hidden=true;gate.hidden=false;document.getElementById("gh").setAttribute("tabindex","-1");document.getElementById("gh").focus()}}
+ document.getElementById("qagain").onclick=function(){form.reset();gateform.reset();i=0;gatePassed=false;res.hidden=true;flow.hidden=true;gate.hidden=false;document.getElementById("gh").setAttribute("tabindex","-1");document.getElementById("gh").focus()}}
 gateform.addEventListener("submit",function(e){e.preventDefault();
- var n=document.getElementById("qname"),m=document.getElementById("qemail"),c=document.getElementById("qconsent"),err=document.getElementById("gateerr");
- var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim());
- if(!n.value.trim()){setErr(err,[n],"Please enter your name.");n.focus();return}
- if(!ok){setErr(err,[n,m],"Please enter a valid email address.");n.removeAttribute("aria-invalid");m.focus();return}
- if(!c.checked){setErr(err,[m,c],"Please tick the box so we can email you the quote.");m.removeAttribute("aria-invalid");c.focus();return}
- setErr(err,[n,m,c],"");gate.hidden=true;flow.hidden=false;i=0;show()});
+ var g=readGate();
+ if(!g.ok){bounceToGate();return}
+ setErr(document.getElementById("gateerr"),[g.n,g.m,g.c],"");
+ gatePassed=true;gate.hidden=true;flow.hidden=false;i=0;show()});
 form.addEventListener("submit",function(e){e.preventDefault();
  var s=steps[i],err=document.getElementById("qerr");
  if(s.dataset.required==="1"&&!s.querySelector("input:checked")){err.textContent="Please pick one option to continue.";s.querySelector("input").focus();return}
  if(i<steps.length-1){i++;show();return}
- var name=document.getElementById("qname").value.trim(),email=document.getElementById("qemail").value.trim(),r=compute();
+ var g=readGate();
+ if(!gatePassed||!g.ok){bounceToGate("Please enter your name, a valid email, and tick the box so we can email you the quote. We’ll show your starting price after that.");return}
+ var r=compute();
  next.disabled=true;next.textContent="Preparing your quote…";
- send(payload(r,name,email)).then(function(state){next.disabled=false;render(r,state,name,email)})});
+ send(payload(r,g.name,g.email)).then(function(state){next.disabled=false;var g2=readGate();if(!gatePassed||!g2.ok){bounceToGate();return}render(r,state,g2.name,g2.email)})});
 back.addEventListener("click",function(){if(i>0){i--;show()}});
 })();
