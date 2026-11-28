@@ -18,29 +18,58 @@
 .fnc.nophoto{grid-template-columns:1fr!important;border-left:6px solid var(--teal)}</style>
 <style>
 body:not(.prices-open) .if-price{display:none!important}
-.unlock-slot{max-width:720px;margin:16px 0 8px}
-.unlock-card{background:#fff;border:1px solid var(--stone);border-radius:8px;padding:20px 22px 22px}
-.unlock-card h2{font-size:clamp(20px,3.4vw,26px);margin:0 0 8px}
-.unlock-card .lab{display:block;font-weight:700;margin:12px 0 6px}
-.unlock-card input[type=text],.unlock-card input[type=email]{width:100%;max-width:440px;min-height:48px;border:2px solid #6B7A7A;border-radius:6px;padding:8px 12px;font:16px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--ink);background:#fff}
-.unlock-card input:focus-visible{outline:3px solid #0F5C5C;outline-offset:2px}
+.unlock-slot{
+  display:flex;justify-content:center;box-sizing:border-box;
+  width:100%;max-width:none;margin:0;
+  padding:28px 20px 48px;
+  background:var(--page,#F5F8F9);
+}
+.unlock-card{
+  width:100%;max-width:600px;margin:0;
+  background:#fff;border:1px solid var(--stone,#D5DFDF);
+  border-radius:8px;padding:28px 28px 32px;
+  box-shadow:0 8px 28px rgba(14,27,51,.08);
+}
+.unlock-card h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 10px;color:var(--ink,#1C1A17)}
+.unlock-card > #unlock-formwrap > p{margin:0 0 8px;color:#2b3433}
+.unlock-card .lab{display:block;font-weight:700;margin:16px 0 6px;color:var(--ink,#1C1A17)}
+.unlock-card input[type=text],.unlock-card input[type=email]{
+  width:100%;max-width:none;min-height:48px;box-sizing:border-box;
+  border:2px solid #6B7A7A;border-radius:6px;padding:8px 12px;
+  font:16px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--ink,#1C1A17);background:#fff;
+}
+.unlock-card input:focus-visible,
+.unlock-card .chkline input:focus-visible,
+.unlock-card .btn:focus-visible{
+  outline:3px solid #0F5C5C;outline-offset:2px;
+}
 .unlock-card [aria-invalid=true]{border-color:#9B1C1C}
-.unlock-card .chkline{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-weight:600}
-.unlock-card .chkline input{margin-top:4px;width:20px;height:20px;accent-color:var(--teal)}
-.unlock-card .qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.unlock-card .chkline{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;font-weight:600;color:#2b3433}
+.unlock-card .chkline input{margin-top:4px;width:20px;height:20px;flex:0 0 20px;accent-color:var(--teal,#0F5C5C)}
+.unlock-card .qact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.unlock-card .qact .btn{border-radius:6px}
 .unlock-card .errmsg{color:#8A1414;font-weight:700;margin:8px 0 0;min-height:1.2em}
-.unlock-open{background:#E7F3F3;border:1px solid var(--teal);color:#0A4545;border-radius:6px;padding:12px 14px;font-weight:700;margin:0 0 8px}
+.unlock-card .small{margin:16px 0 0;color:#3F4F4F}
+.unlock-open{background:#E7F3F3;border:1px solid var(--teal,#0F5C5C);color:#0A4545;border-radius:6px;padding:12px 14px;font-weight:700;margin:0 0 8px}
+.unlock-card .legal{margin:0 0 14px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-</style></head><body class="subpage">
+@media(max-width:639px){
+  .unlock-slot{padding:20px 16px 36px}
+  .unlock-card{padding:22px 18px 24px}
+  .unlock-card .qact{flex-direction:column}
+  .unlock-card .qact .btn{width:100%}
+}
+</style></head><body class="subpage pg-peace-of-mind-plan">
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <div class="wrap nav"><div class="brand"><a class="logo" href="https://ideaflair.com/" aria-label="Ideaflair home"><img src="../assets/logo.svg" alt="Ideaflair logo" width="120" height="61"></a><span class="tagline">It’s your idea. We just add the flair.</span></div>
-<nav class="menu" aria-label="Main"><a href="../">Home</a><a href="../websites/">Websites</a><a href="./" class="on" aria-current="true">Peace of Mind Plan</a><a href="../shop/">Shop & Resources</a><a href="../find-my-package/">Find My Package</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
-<details class="mmenu"><summary aria-label="Menu"><span>Menu</span></summary><nav aria-label="Mobile"><a href="../">Home</a><a href="../websites/">Websites</a><a href="./">Peace of Mind Plan</a><a href="../shop/">Shop & Resources</a><a href="../find-my-package/">Find My Package</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav></details></div>
+<nav class="menu" aria-label="Main"><a href="../websites/">Websites</a><a href="./" class="on" aria-current="true">Peace of Mind Plan</a><a href="../shop/">Shop & Resources</a><a href="../find-my-package/">Find My Package</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav>
+<details class="mmenu"><summary aria-label="Menu"><span>Menu</span></summary><nav aria-label="Mobile"><a href="../websites/">Websites</a><a href="./">Peace of Mind Plan</a><a href="../shop/">Shop & Resources</a><a href="../find-my-package/">Find My Package</a><a href="../about/">About</a><a href="../contact/">Contact</a></nav></details></div>
 </header>
-<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="https://ideaflair.com/">Home</a></li><li aria-current="page">Peace of Mind Plan</li></ol></nav><main id="main"><section class="hero sm"><div class="wrap"><p class="kicker">Peace of Mind Plan</p><h1>Peace of Mind Plan: your website, looked after every month</h1><p class="lead">You run your business. We look after the rest. Pick the level that fits. Nothing to log into, nothing to learn. Just call or text us.</p><div class="if-price"><p class="pricetag"><b>Starting at $199/mo</b></p></div></div></section><div class="unlock-slot" id="unlock">
+<main id="main"><div class="hero-band"><nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="https://ideaflair.com/">Home</a></li><li aria-current="page">Peace of Mind Plan</li></ol></nav><section class="hero sm"><div class="wrap"><p class="kicker">Peace of Mind Plan</p><h1>Peace of Mind Plan: your website, looked after every month</h1><p class="lead">You run your business. We look after the rest. Pick the level that fits. Nothing to log into, nothing to learn. Just call or text us.</p><div class="if-price"><p class="pricetag"><b>Starting at $199/mo</b></p></div></div></section></div><div class="unlock-slot" id="unlock">
 <div class="unlock-card">
 <div id="unlock-formwrap">
+  <div id="unlock-drynote" hidden></div>
   <h2 id="uh">Unlock pricing</h2>
   <p>Enter your name and email and we’ll show starting-at prices on this page. For a price tailored to your project, you can also <a href="../get-my-quote/">answer a few short questions</a>.</p>
   <form id="unlockform" novalidate>

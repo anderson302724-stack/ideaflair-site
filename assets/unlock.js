@@ -6,6 +6,7 @@ var form=document.getElementById("unlockform");
 if(!form) return;
 var err=document.getElementById("unlockerr");
 var slot=document.getElementById("unlock");
+var dry=document.getElementById("unlock-drynote"); if(dry && !CFG.endpoint) dry.hidden=false;
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function openPrices(){
   document.body.classList.add("prices-open");

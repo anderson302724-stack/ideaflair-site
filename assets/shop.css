@@ -64,8 +64,8 @@ h2{font-size:clamp(22px,4vw,30px);margin-bottom:14px}
 .trust{font-size:12.5px;color:var(--muted);font-weight:600}
 .legal{font-size:13.5px;background:#FFF7E0;border:1px solid #8A6100;color:#3E2C00;border-radius:var(--r);padding:8px 12px}
 .legal.wide{margin:0 0 12px}
-.upsell{background:var(--teal-d);color:#fff;padding:40px 0}
-.upsell .kicker{color:#FFD7E4}.upsell h2{color:#fff}.up-head p:last-child{max-width:720px;color:#fff;font-size:17px;margin-bottom:20px}
+.upsell{background:#136F73;color:#fff;padding:40px 0}
+.upsell .kicker{color:#FFD7E4}.upsell h2,.upsell .up-p,.upsell .up-p a{color:#fff}.up-head p:last-child{max-width:720px;color:#fff;font-size:17px;margin-bottom:20px}
 .up-grid{display:grid;gap:12px;grid-template-columns:1fr}
 .up-card{display:flex;flex-direction:column;gap:6px;background:#fff;color:var(--ink);border-radius:var(--r);padding:16px 18px;text-decoration:none}
 .up-card b{font-family:Fraunces,Georgia,serif;font-size:21px;color:var(--teal-d)}.up-card span{color:var(--muted);font-size:15px}.up-card i{font-style:normal;font-weight:800;color:var(--teal)}
@@ -132,9 +132,11 @@ footer{background:#fff;border-top:1px solid var(--stone);padding:24px 0;font-siz
 .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{font-weight:600}
 .cform fieldset{border:1px solid var(--stone);border-radius:var(--r);padding:14px;display:grid;gap:12px;background:#fff}.cform legend{font-weight:800;padding:0 6px}.cform .chk{display:flex;gap:10px;align-items:center;font-weight:600}.cform .chk input{width:22px;height:22px;min-height:0;accent-color:#0F5C5C}
 /* Option A — Deep navy. Chosen 2026-11-28. Appended to shop.css by build_prod.sh
-   so later rebuilds keep it. Sub pages: navy header/hero/crumbs/subnav, soft
-   body tints, white 6px logo plate. Footer is navy site-wide (home included).
-   Home header and home hero are unchanged. */
+   so later rebuilds keep it. Every page uses the same white sticky top bar as
+   home (logo sits on it with no plate; main nav in dark text; no Home link,
+   no section tab row). Navy-to-teal gradient + licensed photo behind the
+   rolling hero band (breadcrumbs like Home / Guides, kicker, H1, lead).
+   Soft body tints. Footer is navy site-wide (home included). Home hero is unchanged. */
 body.subpage{
   --band:#0E1B33;
   --band-ink:#FFFFFF;
@@ -142,10 +144,6 @@ body.subpage{
   --band-link:#9EDDDD;
   --band-kicker:#F3C1D0;
   --band-border:rgba(213,223,223,0.28);
-  --logo-plate:#FFFFFF;
-  --logo-pad:4px 8px;
-  --menu-btn-ink:#FFFFFF;
-  --menu-btn-bg:transparent;
   --tint:#E8EDF4;
   --tint-edge:#D5DFDF;
   --page:#F5F8F9;
@@ -153,76 +151,107 @@ body.subpage{
   --btn-primary-ink:#0A4545;
 }
 body.subpage{background:var(--page,#F5F8F9)}
+/* Every page: sticky white bar identical to home. Logo has no plate.
+   Main nav stays dark and readable. Section tab rows are gone. */
+header,
+body.home header,
 body.subpage header{
-  background:var(--band);
-  border-bottom-color:var(--band-border);
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--stone,#D5DFDF);
 }
+header .logo,
+body.home header .logo,
 body.subpage header .logo{
-  background:var(--logo-plate,transparent);
-  border-radius:6px;
-  padding:var(--logo-pad,0);
+  background:transparent;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
 }
-body.subpage .brand .tagline{color:var(--band-muted)!important}
-body.subpage .menu a{color:var(--band-ink)}
-body.subpage .menu a.on{border-color:var(--band-kicker)}
-body.subpage .mmenu summary{
-  background:var(--menu-btn-bg,transparent);
-  color:var(--menu-btn-ink);
-  border-color:var(--menu-btn-ink);
+header .menu a,
+body.subpage header .menu a{
+  color:var(--ink,#1C1A17);
 }
-body.subpage .mmenu nav{background:#fff}
-body.subpage .mmenu nav a{color:#1C1A17}
-body.subpage .subnav{
-  background:var(--band);
-  border-bottom-color:var(--band-border);
+body.subpage header .mmenu summary{
+  color:var(--teal,#0F5C5C);
+  border-color:var(--teal,#0F5C5C);
 }
-body.subpage .subnav a{color:var(--band-muted)}
-body.subpage .subnav a.on{color:var(--band-ink);border-color:var(--band-kicker)}
-body.subpage .crumbs{
-  background:var(--band);
+/* Colored band (crumbs + hero) lives in <main> and scrolls under the
+   sticky white bar. Photo under a navy→teal-navy gradient overlay. Overlay
+   alphas are high enough that white, lead #D5DFDF, link #9EDDDD and kicker
+   #F3C1D0 all pass WCAG AA even over a white highlight in the photo
+   (worst case: kicker on the lighter end ≈ 5.97:1). */
+body.subpage .hero-band{
+  --hero-photo: url(img/hero-websites.webp);
+  background-color:#0E1B33;
+  background-image:
+    linear-gradient(165deg, rgba(14,27,51,0.94) 0%, rgba(15,60,71,0.92) 100%),
+    var(--hero-photo);
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  color:var(--band-ink);
+}
+body.pg-websites .hero-band,
+body.pg-done-for-you .hero-band,
+body.pg-find-my-package .hero-band,
+body.pg-get-my-quote .hero-band,
+body.pg-work .hero-band,
+body.pg-peace-of-mind-plan .hero-band{
+  --hero-photo: url(img/hero-websites.webp);
+}
+body.pg-about .hero-band{ --hero-photo: url(img/hero-about.webp); }
+body.pg-shop .hero-band,
+body.pg-guides .hero-band{ --hero-photo: url(img/hero-shop.webp); }
+body.subpage .hero-band .crumbs{
+  background:transparent;
   color:var(--band-muted);
-  box-shadow:0 0 0 100vmax var(--band);
-  clip-path:inset(0 -100vmax);
+  box-shadow:none;
+  clip-path:none;
   position:relative;
   z-index:1;
 }
-body.subpage .crumbs,
-body.subpage .crumbs ol,
-body.subpage .crumbs li{color:var(--band-muted)}
-body.subpage .crumbs a{color:var(--band-link)}
-body.subpage .crumbs li+li:before{color:var(--band-muted)}
-body.subpage .hero,
-body.subpage .hero.sm{
-  background:var(--band);
-  border-bottom-color:var(--band-border);
+body.subpage .hero-band .crumbs,
+body.subpage .hero-band .crumbs ol,
+body.subpage .hero-band .crumbs li{color:var(--band-muted)}
+body.subpage .hero-band .crumbs a{color:var(--band-link)}
+body.subpage .hero-band .crumbs a:hover{color:#fff}
+body.subpage .hero-band .crumbs [aria-current="page"]{color:var(--band-ink);font-weight:700}
+body.subpage .hero-band .crumbs li+li:before{color:var(--band-muted)}
+body.subpage .hero-band .hero,
+body.subpage .hero-band .hero.sm{
+  background:transparent;
+  border-bottom:none;
 }
-body.subpage .hero h1{color:var(--band-ink)}
-body.subpage .hero .lead{color:var(--band-muted)}
-body.subpage .hero .kicker{color:var(--band-kicker)}
-body.subpage .hero a,
-body.subpage .hero .lead a{color:var(--band-link)}
-body.subpage .hero .btn-primary,
-body.subpage header .btn-primary{
+body.subpage .hero-band .hero h1{color:var(--band-ink)}
+body.subpage .hero-band .hero .lead{color:var(--band-muted)}
+body.subpage .hero-band .hero .kicker{color:var(--band-kicker)}
+body.subpage .hero-band .hero a,
+body.subpage .hero-band .hero .lead a{color:var(--band-link)}
+body.subpage .hero-band .hero a:hover,
+body.subpage .hero-band .hero .lead a:hover{color:#fff}
+body.subpage .hero-band .hero .btn-primary{
   background:var(--btn-primary-bg,#fff);
   color:var(--btn-primary-ink,#0A4545);
   border-color:var(--btn-primary-bg,#fff);
   border-radius:6px;
 }
-body.subpage .hero .btn-ghost,
-body.subpage header .btn-ghost{
+body.subpage .hero-band .hero .btn-ghost{
   background:transparent;
   color:var(--band-ink);
   border:2px solid var(--band-ink);
   border-radius:6px;
 }
-body.subpage header a:focus-visible,
-body.subpage .hero a:focus-visible,
-body.subpage .crumbs a:focus-visible,
-body.subpage .subnav a:focus-visible{
+body.subpage .hero-band .hero a:focus-visible,
+body.subpage .hero-band .crumbs a:focus-visible{
   outline:3px solid var(--band-link);
   outline-offset:2px;
+}
+body.subpage .hero-band .hero.sm{padding:32px 0 40px}
+@media(min-width:640px){
+  body.subpage .hero-band .hero{padding:64px 0 56px}
+  body.subpage .hero-band .hero.sm{padding:40px 0 48px}
 }
 
 /* Alternating body sections: soft tint, dark text, not every block */
@@ -281,4 +310,35 @@ footer .fnav a{color:#9EDDDD}
 footer a:focus-visible{
   outline:3px solid #9EDDDD;
   outline-offset:2px;
+}
+
+
+/* Lead forms: FMP quiz uses the same centered white card as Unlock / Get a quote.
+   (Find My Package has no email gate; it sends people to Get a quote.) */
+body.subpage .quiz{
+  max-width:600px;
+  margin:0 auto 48px;
+  background:#fff;
+  border:1px solid var(--stone,#D5DFDF);
+  border-radius:8px;
+  padding:28px 28px 32px;
+  box-shadow:0 8px 28px rgba(14,27,51,.08);
+}
+body.subpage .quiz .qact .btn,
+body.subpage .quiz .btn{border-radius:6px}
+body.subpage .quiz .btn:focus-visible,
+body.subpage .quiz .opt-r:focus-within{
+  outline:3px solid #0F5C5C;
+  outline-offset:2px;
+}
+body.subpage .quiz h2:focus,
+body.subpage .quiz h2:focus-visible,
+body.subpage .quiz legend:focus,
+body.subpage .quiz legend:focus-visible{
+  outline:none;
+}
+@media(max-width:639px){
+  body.subpage .quiz{padding:22px 18px 24px;margin-bottom:36px}
+  body.subpage .quiz .qact{display:flex;flex-direction:column;gap:10px}
+  body.subpage .quiz .qact .btn{width:100%}
 }
