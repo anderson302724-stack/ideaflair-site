@@ -131,3 +131,135 @@ footer{background:#fff;border-top:1px solid var(--stone);padding:24px 0;font-siz
 @media(min-width:1100px){.tiers{grid-template-columns:repeat(4,1fr)}.steps4 .steps{grid-template-columns:repeat(4,1fr)}.styles{grid-template-columns:repeat(4,1fr)}}
 .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{font-weight:600}
 .cform fieldset{border:1px solid var(--stone);border-radius:var(--r);padding:14px;display:grid;gap:12px;background:#fff}.cform legend{font-weight:800;padding:0 6px}.cform .chk{display:flex;gap:10px;align-items:center;font-weight:600}.cform .chk input{width:22px;height:22px;min-height:0;accent-color:#0F5C5C}
+/* Option A — Deep navy. Chosen 2026-11-28. Appended to shop.css by build_prod.sh
+   so later rebuilds keep it. Sub pages: navy header/hero/crumbs/subnav, soft
+   body tints, white 6px logo plate. Footer is navy site-wide (home included).
+   Home header and home hero are unchanged. */
+body.subpage{
+  --band:#0E1B33;
+  --band-ink:#FFFFFF;
+  --band-muted:#D5DFDF;
+  --band-link:#9EDDDD;
+  --band-kicker:#F3C1D0;
+  --band-border:rgba(213,223,223,0.28);
+  --logo-plate:#FFFFFF;
+  --logo-pad:4px 8px;
+  --menu-btn-ink:#FFFFFF;
+  --menu-btn-bg:transparent;
+  --tint:#E8EDF4;
+  --tint-edge:#D5DFDF;
+  --page:#F5F8F9;
+  --btn-primary-bg:#FFFFFF;
+  --btn-primary-ink:#0A4545;
+}
+body.subpage{background:var(--page,#F5F8F9)}
+body.subpage header{
+  background:var(--band);
+  border-bottom-color:var(--band-border);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+body.subpage header .logo{
+  background:var(--logo-plate,transparent);
+  border-radius:6px;
+  padding:var(--logo-pad,0);
+}
+body.subpage .brand .tagline{color:var(--band-muted)!important}
+body.subpage .menu a{color:var(--band-ink)}
+body.subpage .menu a.on{border-color:var(--band-kicker)}
+body.subpage .mmenu summary{
+  background:var(--menu-btn-bg,transparent);
+  color:var(--menu-btn-ink);
+  border-color:var(--menu-btn-ink);
+}
+body.subpage .mmenu nav{background:#fff}
+body.subpage .mmenu nav a{color:#1C1A17}
+body.subpage .subnav{
+  background:var(--band);
+  border-bottom-color:var(--band-border);
+}
+body.subpage .subnav a{color:var(--band-muted)}
+body.subpage .subnav a.on{color:var(--band-ink);border-color:var(--band-kicker)}
+body.subpage .crumbs{
+  background:var(--band);
+  color:var(--band-muted);
+  box-shadow:0 0 0 100vmax var(--band);
+  clip-path:inset(0 -100vmax);
+  position:relative;
+  z-index:1;
+}
+body.subpage .crumbs,
+body.subpage .crumbs ol,
+body.subpage .crumbs li{color:var(--band-muted)}
+body.subpage .crumbs a{color:var(--band-link)}
+body.subpage .crumbs li+li:before{color:var(--band-muted)}
+body.subpage .hero,
+body.subpage .hero.sm{
+  background:var(--band);
+  border-bottom-color:var(--band-border);
+}
+body.subpage .hero h1{color:var(--band-ink)}
+body.subpage .hero .lead{color:var(--band-muted)}
+body.subpage .hero .kicker{color:var(--band-kicker)}
+body.subpage .hero a,
+body.subpage .hero .lead a{color:var(--band-link)}
+body.subpage .hero .btn-primary,
+body.subpage header .btn-primary{
+  background:var(--btn-primary-bg,#fff);
+  color:var(--btn-primary-ink,#0A4545);
+  border-color:var(--btn-primary-bg,#fff);
+  border-radius:6px;
+}
+body.subpage .hero .btn-ghost,
+body.subpage header .btn-ghost{
+  background:transparent;
+  color:var(--band-ink);
+  border:2px solid var(--band-ink);
+  border-radius:6px;
+}
+body.subpage header a:focus-visible,
+body.subpage .hero a:focus-visible,
+body.subpage .crumbs a:focus-visible,
+body.subpage .subnav a:focus-visible{
+  outline:3px solid var(--band-link);
+  outline-offset:2px;
+}
+
+/* Alternating body sections: soft tint, dark text, not every block */
+body.subpage main .wrap > section.pkgrid,
+body.subpage main .wrap > section.prose,
+body.subpage main > section.ctaband,
+body.subpage main > .wrap.prose{
+  background:var(--tint);
+  box-shadow:0 0 0 100vmax var(--tint);
+  clip-path:inset(0 -100vmax);
+  position:relative;
+  padding-top:32px;
+  padding-bottom:32px;
+}
+body.subpage main > section.ctaband{
+  border-top-color:var(--tint-edge,#D5DFDF);
+  border-bottom-color:var(--tint-edge,#D5DFDF);
+}
+body.subpage .pkgc,
+body.subpage .opt,
+body.subpage .unlock-card,
+body.subpage .card{background:#fff}
+body.subpage .prose p,
+body.subpage .prose li,
+body.subpage .ctaband p{color:#2b3433}
+body.subpage .sig{color:#0F5C5C}
+body.subpage .sig-role{color:#44504F}
+
+/* Navy footer on every page, including home */
+footer{
+  background:#0E1B33;
+  color:#D5DFDF;
+  border-top:1px solid rgba(213,223,223,0.28);
+}
+footer a,
+footer .fnav a{color:#9EDDDD}
+footer a:focus-visible{
+  outline:3px solid #9EDDDD;
+  outline-offset:2px;
+}
