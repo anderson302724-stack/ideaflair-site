@@ -5,7 +5,7 @@ var gate=document.getElementById("gate"),flow=document.getElementById("flow"),re
 var gateform=document.getElementById("gateform"),form=document.getElementById("qform");
 var steps=[].slice.call(form.querySelectorAll(".qstep")),i=0;
 var prog=document.getElementById("qprog"),back=document.getElementById("qback"),next=document.getElementById("qnext");
-var dry=document.getElementById("drynote"),gatePassed=false; 
+var dry=document.getElementById("drynote"),gatePassed=false; if(!CFG.endpoint && dry) dry.hidden=false; 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:""}
 function vals(n){return [].slice.call(form.querySelectorAll('input[name="'+n+'"]:checked')).map(function(e){return e.value})}
@@ -57,7 +57,7 @@ function payload(r,name,email){return {name:name,email:email,consent:"yes",_subj
  page:location.pathname,type:"Quote",package:r.pkg.name,size:r.size,package_price:r.pkg.price,plan_level:r.lvl||"none",plan_price:r.pprice||"",
  answers:{start:val("a"),logo:val("logo"),print:vals("b"),office:vals("c"),bigger:vals("d"),monthly:val("plan")},quote_text:summaryText(r,name,email)}}
 function send(p){
- if(!CFG.endpoint) return Promise.resolve("sent");
+ if(!CFG.endpoint) return Promise.resolve("dry");
  if(CFG.format==="form"){var fd=new URLSearchParams();Object.keys(p).forEach(function(k){fd.append(k,typeof p[k]==="object"?JSON.stringify(p[k]):String(p[k]))});
   return fetch(CFG.endpoint,{method:"POST",mode:"no-cors",body:fd}).then(function(){return "sent"}).catch(function(){return "fail"})}
  return fetch(CFG.endpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(p)})
